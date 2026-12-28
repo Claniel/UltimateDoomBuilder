@@ -47,6 +47,7 @@ namespace CodeImp.DoomBuilder.ZDoom
         // Inheriting
         internal ActorStructure baseclass;
         internal bool skipsuper;
+        internal bool skipsuperflags;
 
         // Flags
         internal Dictionary<string, bool> flags;
@@ -101,6 +102,7 @@ namespace CodeImp.DoomBuilder.ZDoom
 			replaceclass = null;
 			baseclass = null;
 			skipsuper = false;
+			skipsuperflags = false;
 		}
 		
 		// Disposer
@@ -243,7 +245,7 @@ namespace CodeImp.DoomBuilder.ZDoom
 		public bool HasFlagValue(string flag)
 		{
 			if(flags.ContainsKey(flag)) return true;
-			if(!skipsuper && (baseclass != null)) return baseclass.HasFlagValue(flag);
+			if(!skipsuper && !skipsuperflags && (baseclass != null)) return baseclass.HasFlagValue(flag);
 			return false;
 		}
 		
@@ -253,8 +255,47 @@ namespace CodeImp.DoomBuilder.ZDoom
 		public bool GetFlagValue(string flag, bool defaultvalue)
 		{
 			if(flags.ContainsKey(flag)) return flags[flag];
-			if(!skipsuper && (baseclass != null)) return baseclass.GetFlagValue(flag, defaultvalue);
+			if(!skipsuper && !skipsuperflags && (baseclass != null)) return baseclass.GetFlagValue(flag, defaultvalue);
 			return defaultvalue;
+		}
+
+		/// <summary>
+		/// This applies a property that changes several flags at once. Other properties are ignored.
+		/// </summary>
+		protected void ApplyFlagCombo(string propname)
+		{
+			switch(propname)
+			{
+				case "monster":
+					// This sets certain flags we are interested in
+					flags["shootable"] = true;
+					flags["countkill"] = true;
+					flags["solid"] = true;
+					flags["canpushwalls"] = true;
+					flags["canusewalls"] = true;
+					flags["activatemcross"] = true;
+					flags["canpass"] = true;
+					flags["ismonster"] = true;
+					break;
+
+				case "projectile":
+					// This sets certain flags we are interested in
+					flags["noblockmap"] = true;
+					flags["nogravity"] = true;
+					flags["dropoff"] = true;
+					flags["missile"] = true;
+					flags["activateimpact"] = true;
+					flags["activatepcross"] = true;
+					flags["noteleport"] = true;
+					break;
+
+				case "skip_super":
+				case "clearflags":
+					// Clear all flags, including those of the base class
+					flags.Clear();
+					skipsuperflags = true;
+					break;
+			}
 		}
 		
 		/// <summary>

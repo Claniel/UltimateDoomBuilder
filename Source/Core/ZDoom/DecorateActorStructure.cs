@@ -302,35 +302,11 @@ namespace CodeImp.DoomBuilder.ZDoom
                         done = true;
                         break;
 
-                    // Monster property?
+                    // Property that changes several flags?
                     case "monster":
-                        // This sets certain flags we are interested in
-                        flags["shootable"] = true;
-                        flags["countkill"] = true;
-                        flags["solid"] = true;
-                        flags["canpushwalls"] = true;
-                        flags["canusewalls"] = true;
-                        flags["activatemcross"] = true;
-                        flags["canpass"] = true;
-                        flags["ismonster"] = true;
-                        break;
-
-                    // Projectile property?
                     case "projectile":
-                        // This sets certain flags we are interested in
-                        flags["noblockmap"] = true;
-                        flags["nogravity"] = true;
-                        flags["dropoff"] = true;
-                        flags["missile"] = true;
-                        flags["activateimpact"] = true;
-                        flags["activatepcross"] = true;
-                        flags["noteleport"] = true;
-                        break;
-
-                    // Clearflags property?
                     case "clearflags":
-                        // Clear all flags
-                        flags.Clear();
+                        ApplyFlagCombo(token);
                         break;
 
                     // Game property?

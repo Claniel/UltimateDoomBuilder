@@ -137,6 +137,7 @@ namespace CodeImp.DoomBuilder.ZDoom
                             else
                             {
                                 props[propertyname] = propertyvalues;
+                                ApplyFlagCombo(propertyname);
                             }
                             break;
                         }
